@@ -9,10 +9,19 @@
     "module-script",
     "mime-type",
     "text/html",
+    "text-html",
     "deploy",
     "javascript-module",
     "module-script-html",
-    "reload"
+    "failed-to-load-module-script",
+    "esm",
+    "vite",
+    "webpack",
+    "spa",
+    "reload",
+    "browser",
+    "typescript",
+    "frontend"
   ],
   "repository": {
     "type": "git",

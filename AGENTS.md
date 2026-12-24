@@ -1,13 +1,25 @@
 # Agents
 
-This repo is ready for coding agents.
+This repo is ready for coding agents. Human contributors follow the same path in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Run `npm install` and `npm test` before finishing.
+## Pick work
+
+Browse open good first issues: https://github.com/jeeem/module-script-html/issues
+
+Prefer an unassigned issue. Keep the change focused on that issue.
+
+## Before you finish
+
+```bash
+npm install
+npm test
+```
+
+## Rules
+
 - Keep the one-reload behavior.
 - Do not add a backend.
 - Do not add telemetry.
 - Keep changes small.
-- A pull request should say what changed and how it was tested.
+- Open a focused pull request that says what changed and how it was tested.
 - Issues and pull requests: https://github.com/jeeem/module-script-html
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).

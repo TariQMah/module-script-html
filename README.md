@@ -57,13 +57,19 @@ One reload only covers a tab one deploy behind.
 9. Click the button again and confirm the page does not reload.
 10. Read `src/install.ts`.
 
+## Related package
+
+For dynamic import and chunk fetch failures after a deploy, see [chunk-reload](https://github.com/jeeem/chunk-reload).
+
 ## Contributing
 
 Issues and pull requests are welcome at https://github.com/jeeem/module-script-html.
 
-Good first issues: https://github.com/jeeem/module-script-html/issues
+Pick an open good first issue: https://github.com/jeeem/module-script-html/issues
 
-Run `npm test`. Keep the one-reload behavior. A pull request should say what changed and how it was tested.
+Quick local check: `npm test`
+
+Keep the one-reload behavior. A pull request should say what changed and how it was tested.
 
 Coding agents should follow the same rules in [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
