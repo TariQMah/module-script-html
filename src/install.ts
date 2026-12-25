@@ -11,7 +11,11 @@ declare global {
 
 let installed = false;
 
-export function installModuleScriptHtml(): () => void {
+export interface InstallModuleScriptHtmlOptions {
+  onBeforeReload?: () => void;
+}
+
+export function installModuleScriptHtml(options?: InstallModuleScriptHtmlOptions): () => void {
   if (typeof window === "undefined") return () => {};
   if (installed) return () => {};
   installed = true;
@@ -20,10 +24,10 @@ export function installModuleScriptHtml(): () => void {
 
   const target = window;
   const onError = (event: ErrorEvent) => {
-    reloadOnce(event.error ?? event.message);
+    reloadOnce(event.error ?? event.message, options);
   };
   const onUnhandledRejection = (event: PromiseRejectionEvent) => {
-    reloadOnce(event.reason);
+    reloadOnce(event.reason, options);
   };
 
   target.addEventListener("error", onError);
@@ -91,7 +95,7 @@ function clearOnceGuardForNewDeploy(): void {
   }
 }
 
-function reloadOnce(error: unknown): void {
+function reloadOnce(error: unknown, options?: InstallModuleScriptHtmlOptions): void {
   if (!isModuleScriptHtml(error)) return;
   try {
     if (sessionStorage.getItem(ONCE_KEY)) return;
@@ -102,7 +106,8 @@ function reloadOnce(error: unknown): void {
   } catch {
     return;
   }
-  location.reload();
+    try { options?.onBeforeReload?.(); } catch {}
+    location.reload();
 }
 
 export default installModuleScriptHtml;
